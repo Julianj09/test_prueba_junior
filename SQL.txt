@@ -17,6 +17,7 @@ CREATE TABLE Usuarios (
     CONSTRAINT fk_rol FOREIGN KEY (id_rol) REFERENCES Roles(id_rol)
 );
 
+
 INSERT INTO Roles (nombre_rol) 
 VALUES ('admin'), ('empleado'), ('cliente');
 
