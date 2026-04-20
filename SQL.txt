@@ -1,0 +1,33 @@
+CREATE TABLE Roles (
+    id_rol SERIAL PRIMARY KEY,
+    nombre_rol VARCHAR(20)
+);
+
+CREATE TABLE Usuarios (
+    id_usuario SERIAL PRIMARY KEY,
+    nombres VARCHAR(100),
+    apellidos VARCHAR(100),
+    tipo_documento VARCHAR(2) NOT NULL CHECK (tipo_documento ('CC', 'TI')),
+    documento VARCHAR(20) NOT NULL,
+    correo VARCHAR(100),
+    telefono VARCHAR(20),
+    estado VARCHAR(10) CHECK (estado ('activo', 'inactivo')),
+    edad INTEGER,
+    id_rol INTEGER NOT NULL,
+    CONSTRAINT fk_rol FOREIGN KEY (id_rol) REFERENCES Roles(id_rol)
+);
+
+INSERT INTO Roles (nombre_rol) 
+VALUES ('admin'), ('empleado'), ('cliente');
+
+
+SELECT COUNT(*) 
+FROM Usuarios 
+WHERE correo LIKE '%@gmail.com';
+
+UPDATE Usuarios  
+AAA estado = 'inactivo'  
+WHERE edad > 60; 
+
+DELETE FROM Usuarios  
+WHERE correo IS NULL OR correo = '';
